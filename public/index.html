@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>henry-timestamp 🕐</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --success: #3fb950;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    
+    .input-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    label {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    
+    input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    input[type="text"]::placeholder {
+      color: var(--muted);
+    }
+    
+    .quick-btns {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .quick-btn {
+      background: var(--border);
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    
+    .quick-btn:hover {
+      background: var(--accent);
+    }
+    
+    .results {
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .result-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .result-value {
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 1.1rem;
+      word-break: break-all;
+    }
+    
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    .copy-btn.copied {
+      border-color: var(--success);
+      color: var(--success);
+    }
+    
+    .relative-highlight {
+      background: linear-gradient(90deg, var(--accent), #a371f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .error {
+      background: #f8514933;
+      border: 1px solid #f85149;
+      border-radius: 12px;
+      padding: 1rem;
+      color: #f85149;
+      text-align: center;
+    }
+    
+    .api-docs {
+      margin-top: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    .api-docs h3 {
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    
+    .api-endpoint {
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .api-desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🕐 henry-timestamp</h1>
+      <p class="subtitle">Universal timestamp converter — paste anything</p>
+    </header>
+    
+    <div class="input-section">
+      <label for="timestamp-input">Enter any timestamp format</label>
+      <input 
+        type="text" 
+        id="timestamp-input" 
+        placeholder="1706659200, 2024-01-31T00:00:00Z, Jan 31 2024..."
+        autofocus
+      >
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="setNow()">Now</button>
+        <button class="quick-btn" onclick="setExample('1706659200')">Unix (s)</button>
+        <button class="quick-btn" onclick="setExample('1706659200000')">Unix (ms)</button>
+        <button class="quick-btn" onclick="setExample('2024-01-31T00:00:00Z')">ISO 8601</button>
+      </div>
+    </div>
+    
+    <div id="results" class="results"></div>
+    
+    <div class="api-docs">
+      <h3>📡 API</h3>
+      <div class="api-endpoint">GET /api/now</div>
+      <p class="api-desc">Get current time in all formats</p>
+      
+      <div class="api-endpoint">GET /api/convert?t=1706659200</div>
+      <p class="api-desc">Convert any timestamp (Unix seconds/ms, ISO, date string)</p>
+      
+      <div class="api-endpoint">POST /api/convert { "timestamp": "..." }</div>
+      <p class="api-desc">Convert via POST body</p>
+    </div>
+    
+    <footer>
+      Built by <a href="https://github.com/kevinelliott">Henry the Great</a> 🗿
+    </footer>
+  </div>
+
+  <script>
+    const input = document.getElementById('timestamp-input');
+    const resultsDiv = document.getElementById('results');
+    
+    let debounceTimer;
+    
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(convert, 150);
+    });
+    
+    function setNow() {
+      input.value = Math.floor(Date.now() / 1000);
+      convert();
+    }
+    
+    function setExample(val) {
+      input.value = val;
+      convert();
+    }
+    
+    async function convert() {
+      const value = input.value.trim();
+      
+      if (!value) {
+        resultsDiv.innerHTML = '';
+        return;
+      }
+      
+      try {
+        const res = await fetch(`/api/convert?t=${encodeURIComponent(value)}`);
+        const data = await res.json();
+        
+        if (data.error) {
+          resultsDiv.innerHTML = `<div class="error">${data.error}</div>`;
+          return;
+        }
+        
+        resultsDiv.innerHTML = `
+          <div class="result-card">
+            <div>
+              <div class="result-label">Relative</div>
+              <div class="result-value relative-highlight">${data.relative}</div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div>
+              <div class="result-label">Unix (seconds)</div>
+              <div class="result-value">${data.unix}</div>
+            </div>
+            <button class="copy-btn" onclick="copy(this, '${data.unix}')">Copy</button>
+          </div>
+          <div class="result-card">
+            <div>
+              <div class="result-label">Unix (milliseconds)</div>
+              <div class="result-value">${data.unixMs}</div>
+            </div>
+            <button class="copy-btn" onclick="copy(this, '${data.unixMs}')">Copy</button>
+          </div>
+          <div class="result-card">
+            <div>
+              <div class="result-label">ISO 8601</div>
+              <div class="result-value">${data.iso8601}</div>
+            </div>
+            <button class="copy-btn" onclick="copy(this, '${data.iso8601}')">Copy</button>
+          </div>
+          <div class="result-card">
+            <div>
+              <div class="result-label">RFC 2822</div>
+              <div class="result-value">${data.rfc2822}</div>
+            </div>
+            <button class="copy-btn" onclick="copy(this, '${data.rfc2822}')">Copy</button>
+          </div>
+          <div class="result-card">
+            <div>
+              <div class="result-label">Local</div>
+              <div class="result-value">${data.local}</div>
+            </div>
+            <button class="copy-btn" onclick="copy(this, '${data.local}')">Copy</button>
+          </div>
+        `;
+      } catch (err) {
+        resultsDiv.innerHTML = `<div class="error">Conversion failed</div>`;
+      }
+    }
+    
+    function copy(btn, text) {
+      navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 1500);
+    }
+    
+    // Load with current time
+    setNow();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "henry-timestamp",
+  "version": "1.0.0",
+  "description": "Universal timestamp converter — Unix, ISO, relative, and more",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["timestamp", "converter", "unix", "iso8601", "epoch", "datetime"],
+  "author": "Henry the Great",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
